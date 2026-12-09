@@ -122,7 +122,7 @@ With JDK 21 and the Android SDK:
 ./gradlew assembleDebug
 ```
 
-The debug build installs as `io.github.loxk.pebblephone.debug` next to a release build. The `package.json` of the watchapp declares both package names, which is what lets the Pebble app hand them messages.
+The debug build installs as `io.github.loxk.pebblephone.debug` next to a release build. The published watchapp only names the release package, so the Pebble app hands a debug build no messages: build the [watchapp](https://github.com/loxK/pebble-phone-sms) with `PEBBLE_PHONE_DEBUG_COMPANION=1 pebble build`, which accepts both.
 
 The messages exchanged with the watchapp are described in [`PROTOCOL.md`](PROTOCOL.md). The About screen of the app shows [`CHANGELOG.md`](CHANGELOG.md), copied into the APK at build time.
 
