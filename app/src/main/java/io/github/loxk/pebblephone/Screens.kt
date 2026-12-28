@@ -333,7 +333,6 @@ private fun ChoiceSetting(
 ) {
     var picking by remember { mutableStateOf(false) }
     ListItem(
-        headlineContent = { Text(title) },
         supportingContent = {
             Column {
                 Text(options.getOrElse(selected) { "" })
@@ -347,7 +346,7 @@ private fun ChoiceSetting(
             }
         },
         modifier = Modifier.clickable { picking = true },
-    )
+    ) { Text(title) }
     if (picking) {
         ChoiceDialog(
             title,
@@ -389,14 +388,13 @@ private fun WallpaperColorsSetting() {
     val context = LocalContext.current
     var on by ColorChoice.wallpaper(context)
     ListItem(
-        headlineContent = { Text(stringResource(R.string.wallpaper_colors_title)) },
         supportingContent = { Text(stringResource(R.string.wallpaper_colors_explain)) },
         trailingContent = { Switch(checked = on, onCheckedChange = null) },
         modifier = Modifier.toggleable(value = on, role = Role.Switch) {
             on = it
             Settings.setWallpaperColors(context, it)
         },
-    )
+    ) { Text(stringResource(R.string.wallpaper_colors_title)) }
 }
 
 /** The event shown under the app name in the watch launcher. */
@@ -488,11 +486,10 @@ private fun SettingsScreen(padding: PaddingValues, onAbout: () -> Unit) {
         SectionHeader(stringResource(R.string.settings_app))
         WallpaperColorsSetting()
         ListItem(
-            headlineContent = { Text(stringResource(R.string.about)) },
             supportingContent = { Text(stringResource(R.string.about_summary)) },
             trailingContent = { Chevron() },
             modifier = Modifier.clickable(onClick = onAbout),
-        )
+        ) { Text(stringResource(R.string.about)) }
     }
 }
 
@@ -504,24 +501,20 @@ private fun AboutScreen(padding: PaddingValues, onChangelog: () -> Unit) {
 
     Column(modifier = Modifier.padding(padding).verticalScroll(rememberScrollState())) {
         ListItem(
-            headlineContent = { Text(stringResource(R.string.about_version)) },
             supportingContent = { Text(version) },
-        )
+        ) { Text(stringResource(R.string.about_version)) }
         ListItem(
-            headlineContent = { Text(stringResource(R.string.changelog)) },
             trailingContent = { Chevron() },
             modifier = Modifier.clickable(onClick = onChangelog),
-        )
+        ) { Text(stringResource(R.string.changelog)) }
         ListItem(
-            headlineContent = { Text(stringResource(R.string.about_license)) },
             supportingContent = { Text(stringResource(R.string.about_license_value)) },
             modifier = Modifier.clickable { uri.openUri(LICENSE_URL) },
-        )
+        ) { Text(stringResource(R.string.about_license)) }
         ListItem(
-            headlineContent = { Text(stringResource(R.string.about_source)) },
             supportingContent = { Text(SOURCE_URL.removePrefix("https://")) },
             modifier = Modifier.clickable { uri.openUri(SOURCE_URL) },
-        )
+        ) { Text(stringResource(R.string.about_source)) }
         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
         Text(
             stringResource(R.string.about_credits),
