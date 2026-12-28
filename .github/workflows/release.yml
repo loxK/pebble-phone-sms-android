@@ -99,3 +99,17 @@ jobs:
       - name: Forget the signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
+
+  fdroid:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      # The pipeline of fdroid.knc.nc downloads the APK from the release: it only needs a signal.
+      - name: Update the F-Droid repository
+        env:
+          TOKEN: ${{ secrets.FDROID_TRIGGER_TOKEN }}
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 --output /dev/null \
+            --form-string "token=$TOKEN" --form-string ref=main \
+            https://code.gaiac.io/api/v4/projects/259/trigger/pipeline
