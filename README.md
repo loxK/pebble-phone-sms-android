@@ -28,6 +28,7 @@ Pebble Phone Connect is the Android side of [Phone & SMS](https://github.com/lox
 - ⭐ **Favorites** displayed as cards with contact photos
 - 📇 **Contact directory** browsed by initial, with voice search by name or nickname
 - 📞 **Call handling** from the watch: live status, caller photo, duration, mute, audio output (earpiece, speaker, Bluetooth) and hang-up
+- 🔊 **Speaker start**, optional: calls placed from the watch start on the phone speaker, unless a headset is connected or the watch is in Quiet Time
 - 🕘 **Call history** with missed, incoming, outgoing and declined calls
 - 💬 **SMS and RCS conversations**, including full message text and pictures
 - 🗣️ **Replies** by voice dictation, emoji or predefined quick replies
@@ -58,7 +59,7 @@ Open **Pebble Phone Connect** and go through its three steps:
 
 The same screen holds the **quick replies** offered on the watch next to dictation and emoji.
 
-The settings (⚙️) hold the text sizes of the watch, what its launcher shows and, on a phone with two SIM cards, the SIM texts and calls go out from.
+The settings (⚙️) hold the text sizes of the watch, what its launcher shows, whether calls placed from the watch start on the speaker and, on a phone with two SIM cards, the SIM texts and calls go out from.
 
 > [!NOTE]
 > **Installing the APK from GitHub.** Google Play Protect may flag Pebble Phone Connect as unknown: the app reads text messages and the call log, and is not distributed through the Play Store. Choose **Install anyway**. The APK can be checked as described under [Download & verify](#download--verify).

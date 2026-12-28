@@ -449,6 +449,23 @@ private fun SimSetting(title: Int, key: String, sims: List<Sims.Sim>, conversati
     }
 }
 
+/** Off and locked without call control, which is what moves a call to the speaker. */
+@Composable
+private fun SpeakerCallsSetting() {
+    val context = LocalContext.current
+    val allowed = remember { Capabilities.callControl(context) }
+    var on by remember { mutableStateOf(Settings.speakerCalls(context)) }
+    val explain = if (allowed) R.string.speaker_calls_explain else R.string.speaker_calls_unavailable
+    ListItem(
+        supportingContent = { Text(stringResource(explain)) },
+        trailingContent = { Switch(checked = on && allowed, onCheckedChange = null, enabled = allowed) },
+        modifier = Modifier.toggleable(value = on && allowed, enabled = allowed, role = Role.Switch) {
+            on = it
+            Settings.setSpeakerCalls(context, it)
+        },
+    ) { Text(stringResource(R.string.speaker_calls_title)) }
+}
+
 @Composable
 private fun SettingsScreen(padding: PaddingValues, onAbout: () -> Unit) {
     val context = LocalContext.current
@@ -470,6 +487,9 @@ private fun SettingsScreen(padding: PaddingValues, onAbout: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
+
+        SectionHeader(stringResource(R.string.settings_calls))
+        SpeakerCallsSetting()
 
         if (sims.size >= 2) {
             SectionHeader(stringResource(R.string.settings_sim))

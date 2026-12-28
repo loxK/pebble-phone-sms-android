@@ -74,6 +74,10 @@
     <string name="glance_sms">Dernier SMS</string>
     <string name="glance_none">Rien</string>
     <string name="glance_explain">Affiché sous le nom de l\'app pendant une journée. La montre ne peut le mettre à jour que depuis l\'app elle-même : c\'est le dernier événement connu à sa dernière ouverture.</string>
+    <string name="settings_calls">Appels</string>
+    <string name="speaker_calls_title">Lancer les appels sur haut-parleur</string>
+    <string name="speaker_calls_explain">Pour les appels passés depuis la montre. Un casque Bluetooth ou filaire connecté garde l\'appel, et le téléphone ne passe pas sur haut-parleur quand la montre est en Quiet Time.</string>
+    <string name="speaker_calls_unavailable">Nécessite le contrôle des appels, étape 3 de la configuration.</string>
     <string name="settings_sim">SIM</string>
     <string name="sim_sms">SMS envoyés depuis</string>
     <string name="sim_calls">Appels passés depuis</string>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New setting, off by default: calls placed from the watch start on the phone speaker. A connected Bluetooth or wired headset keeps the call, and the phone stays off the speaker while the watch is in Quiet Time, which needs the next release of the Phone & SMS watchapp. Requires call control.
+
 ## 1.0.0 (2026-10-27)
 
 First release, for the Phone & SMS watchapp 1.0.1.

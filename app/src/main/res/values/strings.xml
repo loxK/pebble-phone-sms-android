@@ -75,6 +75,10 @@
     <string name="glance_sms">Latest text</string>
     <string name="glance_none">Nothing</string>
     <string name="glance_explain">Shown under the app name for a day. The watch can only update it from the app itself, so it is the latest event the last time the app was open.</string>
+    <string name="settings_calls">Calls</string>
+    <string name="speaker_calls_title">Start calls on speaker</string>
+    <string name="speaker_calls_explain">For calls placed from the watch. A connected Bluetooth or wired headset keeps the call, and the phone stays off the speaker while the watch is in Quiet Time.</string>
+    <string name="speaker_calls_unavailable">Needs call control, step 3 of the setup.</string>
     <string name="settings_sim">SIM</string>
     <string name="sim_sms">Texts from</string>
     <string name="sim_calls">Calls from</string>

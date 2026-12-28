@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.telecom.TelecomManager
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
@@ -63,6 +64,10 @@ object CallTracker {
     @Volatile
     private var phoneStateCallback: TelephonyCallback? = null
 
+    // Until when, on the elapsed realtime clock, the next outgoing call is the one to put on the speaker.
+    @Volatile
+    private var speakerDeadline = 0L
+
     fun publish(snapshot: Snapshot) {
         if (snapshot == current) return
         current = snapshot
@@ -73,16 +78,29 @@ object CallTracker {
      * Places the call. Throws SecurityException without CALL_PHONE. Returns whether the
      * watch will hear about the call afterwards: through [CallService], or through the phone
      * state, which only tells when the call is over.
+     *
+     * With the speaker setting on, [CallService] starts the call on the speaker, unless the
+     * watch is in Quiet Time.
      */
-    fun dial(context: Context, number: String, name: String?): Boolean {
+    fun dial(context: Context, number: String, name: String?, quietTime: Boolean): Boolean {
         val telecom = context.getSystemService(TelecomManager::class.java)
         val extras = Bundle()
         Sims.forCall(context)?.let { extras.putParcelable(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, it) }
+        val controlled = Capabilities.callControl(context)
+        val speaker = controlled && !quietTime && Settings.speakerCalls(context)
+        speakerDeadline = if (speaker) SystemClock.elapsedRealtime() + PLACE_TIMEOUT_MS else 0
         telecom.placeCall(Uri.fromParts("tel", number, null), extras)
-        if (Capabilities.callControl(context)) return true
+        if (controlled) return true
         if (!followPhoneState(context)) return false
         publish(Snapshot(CallStates.DIALING, name.orEmpty(), number, hangUpOnly = true))
         return true
+    }
+
+    /** Whether the outgoing call Telecom just added is one [dial] wants on the speaker. Says yes once. */
+    fun takeSpeakerRequest(): Boolean {
+        val deadline = speakerDeadline
+        speakerDeadline = 0
+        return SystemClock.elapsedRealtime() < deadline
     }
 
     fun hangUp(context: Context) {

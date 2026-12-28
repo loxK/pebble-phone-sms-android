@@ -14,6 +14,9 @@ class CallService : InCallService() {
     @Volatile
     private var call: Call? = null
 
+    // The call placed from the watch that still has to move to the speaker.
+    private var speakerCall: Call? = null
+
     private val callback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) = follow()
 
@@ -32,17 +35,23 @@ class CallService : InCallService() {
     }
 
     override fun onCallAdded(call: Call) {
+        val outgoing = call.details.callDirection == Call.Details.DIRECTION_OUTGOING
+        if (outgoing && CallTracker.takeSpeakerRequest()) speakerCall = call
         call.registerCallback(callback)
         follow()
     }
 
     override fun onCallRemoved(call: Call) {
+        if (call === speakerCall) speakerCall = null
         call.unregisterCallback(callback)
         follow()
     }
 
     @Deprecated("Deprecated in Java")
-    override fun onCallAudioStateChanged(audioState: CallAudioState?) = publish()
+    override fun onCallAudioStateChanged(audioState: CallAudioState?) {
+        startOnSpeaker()
+        publish()
+    }
 
     fun hangUp() {
         call?.disconnect()
@@ -67,8 +76,23 @@ class CallService : InCallService() {
      * call ringing during another.
      */
     private fun follow() {
+        startOnSpeaker()
         call = calls.minByOrNull { rank(it.details.state) }
         if (call == null) CallTracker.publish(CallTracker.Snapshot()) else publish()
+    }
+
+    /**
+     * Moves [speakerCall] to the speaker once Telecom has set its audio up, which it has by the
+     * time the call dials. A headset keeps the call: Telecom lists the Bluetooth and wired
+     * routes only while one is connected.
+     */
+    @Suppress("DEPRECATION")
+    private fun startOnSpeaker() {
+        val state = speakerCall?.details?.state ?: return
+        if (state != Call.STATE_DIALING && state != Call.STATE_ACTIVE) return
+        val audio = audioState() ?: return
+        speakerCall = null
+        if (audio.supportedRouteMask and HEADSET_ROUTES == 0) setAudioRoute(CallAudioState.ROUTE_SPEAKER)
     }
 
     private fun rank(state: Int) = when (state) {
@@ -109,6 +133,7 @@ class CallService : InCallService() {
     private fun audioState(): CallAudioState? = callAudioState
 
     private companion object {
+        const val HEADSET_ROUTES = CallAudioState.ROUTE_BLUETOOTH or CallAudioState.ROUTE_WIRED_HEADSET
         val ROUTE_ORDER = listOf(
             CallAudioState.ROUTE_EARPIECE,
             CallAudioState.ROUTE_WIRED_HEADSET,

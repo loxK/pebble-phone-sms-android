@@ -29,6 +29,7 @@ object Settings {
     const val CALL_SIM = "call_sim"
     private const val GLANCE = "glance"
     private const val WALLPAPER_COLORS = "wallpaper_colors"
+    private const val SPEAKER_CALLS = "speaker_calls"
 
     // A SIM setting holds one of these, or the subscription id of a SIM.
     const val SIM_PHONE = "phone"
@@ -58,6 +59,14 @@ object Settings {
 
     fun setWallpaperColors(context: Context, on: Boolean) {
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit { putBoolean(WALLPAPER_COLORS, on) }
+    }
+
+    /** Calls placed from the watch start on the phone speaker. */
+    fun speakerCalls(context: Context): Boolean =
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getBoolean(SPEAKER_CALLS, false)
+
+    fun setSpeakerCalls(context: Context, on: Boolean) {
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit { putBoolean(SPEAKER_CALLS, on) }
     }
 
     fun glance(context: Context): GlanceEvent {

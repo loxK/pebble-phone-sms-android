@@ -197,7 +197,8 @@ class WatchListenerService : BasePebbleListenerService() {
         if (number.isNullOrBlank()) return reply(request, Status.FAILED)
         if (!Capabilities.has(this, Manifest.permission.CALL_PHONE)) return reply(request, Status.NO_PERMISSION)
         val name = if (Capabilities.has(this, Manifest.permission.READ_CONTACTS)) contacts.nameOf(number) else null
-        val followed = CallTracker.dial(this, number, name)
+        val quietTime = request.flags and DIAL_QUIET_TIME != 0
+        val followed = CallTracker.dial(this, number, name, quietTime)
         return reply(request, Status.OK) + (Keys.FLAGS to PebbleDictionaryItem.Int32(if (followed) DIAL_FOLLOWED else 0))
     }
 
@@ -248,6 +249,8 @@ class WatchListenerService : BasePebbleListenerService() {
 
     private companion object {
         const val TAG = "WatchListener"
+        // Flag of the DIAL request: the watch is in Quiet Time.
+        const val DIAL_QUIET_TIME = 1 shl 0
         // Flags of the DIAL reply: the watch will get CALL_STATE updates for this call.
         const val DIAL_FOLLOWED = 1 shl 0
         // Longest query echoed by SEARCH, the watch title buffer less its terminator.

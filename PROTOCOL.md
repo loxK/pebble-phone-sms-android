@@ -44,7 +44,7 @@ Requests go from the watch to the phone. A reply carries the same `Cmd` and
 | 7   | `THREADS`      | `Offset`                   | page                                |
 | 8   | `MESSAGES`     | `Id` (thread), `Offset`    | page                                |
 | 9   | `MESSAGE_BODY` | `Id` (message, negative for an MMS) | `Text`                     |
-| 10  | `DIAL`         | `Address`                  | `Status`, `Flags` bit 0: the call will be followed by `CALL_STATE` |
+| 10  | `DIAL`         | `Address`, `Flags` bit 0: the watch is in Quiet Time | `Status`, `Flags` bit 0: the call will be followed by `CALL_STATE` |
 | 11  | `SEND_SMS`     | `Address`, `Text`, `Id` (conversation answered, 0 for a new one) | `Status`, sent once the radio is done |
 | 12  | `HANG_UP`      |                            | none, a `CALL_STATE` follows        |
 | 13  | `MUTE`         |                            | none, a `CALL_STATE` follows        |
