@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-28)
 
-- New setting, off by default: calls placed from the watch start on the phone speaker. A connected Bluetooth or wired headset keeps the call, and the phone stays off the speaker while the watch is in Quiet Time, which needs the next release of the Phone & SMS watchapp. Requires call control.
+- New setting, off by default: calls placed from the watch start on the phone speaker. A connected Bluetooth or wired headset keeps the call, and the phone stays off the speaker while the watch is in Quiet Time, which needs the Phone & SMS watchapp 1.1.0. Requires call control.
+- Gradle, the Android Gradle plugin, Kotlin and the AndroidX libraries updated to their current releases.
 
 ## 1.0.0 (2026-10-27)
 

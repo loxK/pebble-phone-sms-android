@@ -17,8 +17,8 @@ android {
         minSdk = 31
         targetSdk = 37
         // F-Droid reads both as literals. The release workflow checks that 1.2.3 has the code 10203.
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10100
+        versionName = "1.1.0"
     }
 
     // The release workflow passes the keystore, decoded from the repository secrets, through

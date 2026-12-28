@@ -1,0 +1,1 @@
+Nouveau réglage, désactivé par défaut : les appels passés depuis la montre démarrent sur le haut-parleur du téléphone, sauf si un casque est connecté ou si la montre est en Quiet Time. Nécessite le contrôle des appels, et la watchapp Phone & SMS 1.1.0 pour Quiet Time.

@@ -1,0 +1,1 @@
+New setting, off by default: calls placed from the watch start on the phone speaker, unless a headset is connected or the watch is in Quiet Time. Needs call control, and the Phone & SMS watchapp 1.1.0 for Quiet Time.
